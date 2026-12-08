@@ -35,14 +35,14 @@ class DemoApplicationTests {
 
     @Test
     void greetEndpointReturnsDefaultGreeting() throws Exception {
-        mockMvc.perform(get("/api/greets"))
+        mockMvc.perform(get("/api/greet"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.message").value("Hello, World!"));
     }
 
     @Test
     void greetEndpointReturnsPersonalizedGreeting() throws Exception {
-        mockMvc.perform(get("/api/greets").param("username", "Alice"))
+        mockMvc.perform(get("/api/greet").param("name", "Alice"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.message").value("Hello, Alice!"));
     }
