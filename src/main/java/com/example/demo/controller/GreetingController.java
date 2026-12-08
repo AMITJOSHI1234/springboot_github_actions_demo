@@ -8,17 +8,17 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/apis")
 public class GreetingController {
 
-    private final GreetingService greetingService;
+    private final GreetingService greetingServices;
 
     public GreetingController(GreetingService greetingService) {
-        this.greetingService = greetingService;
+        this.greetingServices = greetingService;
     }
 
-    @GetMapping("/greet")
-    public Map<String, String> greet(@RequestParam(required = false) String name) {
-        return Map.of("message", greetingService.greet(name));
+    @GetMapping("/greets")
+    public Map<String, String> greet(@RequestParam(required = false) String username) {
+        return Map.of("message", greetingService.greet(username));
     }
 }
